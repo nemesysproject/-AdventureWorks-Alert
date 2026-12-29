@@ -1,0 +1,15 @@
+services:
+  data-generator:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: aw-data-generator-standalone
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: "${KAFKA_BOOTSTRAP_SERVERS:-host.docker.internal:19092}"
+      KAFKA_TOPIC: "${KAFKA_TOPIC:-orders_stream}"
+      GENERATOR_MODE: "${GENERATOR_MODE:-synthetic}"
+      EVENTS_PER_SECOND: "${EVENTS_PER_SECOND:-2}"
+      CHAOS_RATE: "${CHAOS_RATE:-0.10}"
+    volumes:
+      - ./config.yml:/app/config.yml:ro
+    restart: unless-stopped

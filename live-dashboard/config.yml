@@ -1,0 +1,9 @@
+# Configuración del dashboard en vivo (live-dashboard)
+websocket:
+  endpoint: "ws://localhost:3000/ws/events"
+  reconnect_delay_ms: 3000
+
+dashboard:
+  max_events_buffer: 100
+  currency: "USD"
+  theme: "dark"

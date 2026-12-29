@@ -1,0 +1,68 @@
+<div class="container">
+  <header class="header">
+    <div>
+      <h1>🚀 AdventureWorks Live Pulse</h1>
+      <p class="subtitle">Monitor de órdenes y anomalías en tiempo real (Rust + WebSockets)</p>
+    </div>
+    <span class="badge" [class.online]="stream.connected()">
+      {{ stream.connected() ? '● Conectado' : '○ Reconectando...' }}
+    </span>
+  </header>
+
+  <section class="kpis">
+    <article class="card">
+      <span class="label">Eventos en ventana</span>
+      <strong class="value">{{ stream.totalEvents() }}</strong>
+    </article>
+    <article class="card">
+      <span class="label">Ingreso Neto Acumulado</span>
+      <strong class="value">{{ stream.totalRevenue() | currency : 'USD' }}</strong>
+    </article>
+    <article class="card">
+      <span class="label">Anomalías Detectadas</span>
+      <strong class="value danger">{{ stream.anomalyCount() }}</strong>
+    </article>
+  </section>
+
+  <section class="panel">
+    <h2>Flujo de Eventos Enriquecidos</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Hora (UTC)</th>
+          <th>Orden</th>
+          <th>Territorio</th>
+          <th>Región</th>
+          <th>Producto</th>
+          <th>Cant.</th>
+          <th>Ingreso Neto</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (ev of stream.events(); track ev.event_timestamp + '-' + ev.sales_order_id + '-' + ev.product_name) {
+          <tr [class.anomaly-row]="ev.is_anomaly">
+            <td>{{ ev.event_timestamp | date : 'HH:mm:ss' : 'UTC' }}</td>
+            <td>#{{ ev.sales_order_id }}</td>
+            <td>{{ ev.territory_name }}</td>
+            <td>{{ ev.region_group }}</td>
+            <td>{{ ev.product_name }}</td>
+            <td>{{ ev.quantity }}</td>
+            <td>{{ ev.net_revenue | currency : 'USD' }}</td>
+            <td>
+              <span class="pill" [class.pill-danger]="ev.is_anomaly">
+                {{ ev.is_anomaly ? 'ANOMALÍA' : 'OK' }}
+              </span>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="8" class="empty">
+              Esperando eventos desde ws://localhost:3000/ws/events...
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </section>
+</div>

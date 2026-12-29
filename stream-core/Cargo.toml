@@ -1,0 +1,23 @@
+[package]
+name = "stream-core"
+version = "0.1.0"
+edition = "2021"
+description = "Motor ETL en tiempo real en Rust para AdventureWorks Live Pulse (Kafka, DashMap, Parquet, WebSockets)"
+
+[dependencies]
+anyhow = "1.0"
+arrow = "53.2"
+axum = { version = "0.7", features = ["ws"] }
+chrono = { version = "0.4", features = ["serde"] }
+dashmap = "6.1"
+futures = "0.3"
+parquet = "53.2"
+rdkafka = { version = "0.36", features = ["tokio"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_yaml = "0.9"
+tokio = { version = "1.41", features = ["full"] }
+tower-http = { version = "0.6", features = ["cors"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+uuid = { version = "1.11", features = ["serde", "v4"] }

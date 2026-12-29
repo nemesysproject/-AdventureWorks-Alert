@@ -1,0 +1,9 @@
+services:
+  live-dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: aw-live-dashboard-standalone
+    ports:
+      - "4200:80"
+    restart: unless-stopped

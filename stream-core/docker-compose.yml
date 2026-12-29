@@ -1,0 +1,19 @@
+services:
+  stream-core:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: aw-stream-core-standalone
+    environment:
+      KAFKA_BROKERS: "${KAFKA_BROKERS:-host.docker.internal:19092}"
+      KAFKA_INPUT_TOPIC: "${KAFKA_INPUT_TOPIC:-orders_stream}"
+      KAFKA_DLQ_TOPIC: "${KAFKA_DLQ_TOPIC:-dlq}"
+      WS_BIND_ADDR: "0.0.0.0:3000"
+      PARQUET_OUTPUT_DIR: "/data-lake"
+      RUST_LOG: "${RUST_LOG:-info}"
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./config.yml:/app/config.yml:ro
+      - ../data-lake:/data-lake
+    restart: unless-stopped

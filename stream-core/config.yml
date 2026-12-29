@@ -1,0 +1,18 @@
+# Configuración del motor ETL en tiempo real (stream-core)
+kafka:
+  brokers: "localhost:19092"
+  group_id: "aw-stream-core-group"
+  input_topic: "orders_stream"
+  dlq_topic: "dlq"
+
+websocket:
+  bind_addr: "0.0.0.0:3000"
+  broadcast_capacity: 1024
+
+parquet:
+  output_dir: "../data-lake"
+  batch_size: 100
+  flush_interval_secs: 15
+
+anomaly:
+  high_value_threshold: 10000.0

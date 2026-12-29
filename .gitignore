@@ -1,0 +1,31 @@
+# Environment
+.env
+*.local
+
+# Python (data-generator)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+*.egg-info/
+
+# Rust (stream-core)
+/stream-core/target/
+
+# Angular / Node (live-dashboard)
+/live-dashboard/node_modules/
+/live-dashboard/dist/
+/live-dashboard/.angular/
+
+# Data Lake generated files (keep README.md and .gitkeep)
+/data-lake/*.parquet
+/data-lake/**/*.parquet
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
